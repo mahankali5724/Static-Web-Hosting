@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kadali Mohan | Portfolio - Developer & GenAI Enthusiast</title>
+  <meta name="description" content="Portfolio of Kadali Mohan, B.Tech Computer Science student specializing in Full Stack Development, Generative AI, Flutter, and ML.">
+  <meta name="keywords" content="Kadali Mohan, Portfolio, CSE Student, Swarnandhra College, Full Stack Developer, Generative AI, Flutter Developer, Prompt Engineering, Palakollu, India">
+  <meta name="author" content="Kadali Mohan">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="assets/avatar.jpg">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Particle Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="logo">
+        <span class="gradient-text">KM</span><span class="dot">.</span>
+      </a>
+      
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#education-experience" class="nav-link">Timeline</a></li>
+          <li><a href="#certifications" class="nav-link">Credentials</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="terminal-toggle-btn" class="action-btn" title="Open Dev Terminal">
+          <i class="fa-solid fa-terminal"></i> <span>Terminal</span>
+        </button>
+        <button class="mobile-nav-toggle" aria-label="Toggle Navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer">
+    <div class="drawer-header">
+      <div class="logo"><span class="gradient-text">KM</span>.</div>
+      <button class="drawer-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <ul class="drawer-links">
+      <li><a href="#home" class="drawer-link">Home</a></li>
+      <li><a href="#about" class="drawer-link">About</a></li>
+      <li><a href="#skills" class="drawer-link">Skills</a></li>
+      <li><a href="#education-experience" class="drawer-link">Timeline</a></li>
+      <li><a href="#certifications" class="drawer-link">Credentials</a></li>
+      <li><a href="#contact" class="drawer-link">Contact</a></li>
+    </ul>
+    <div class="drawer-footer">
+      <button id="drawer-terminal-btn" class="action-btn">
+        <i class="fa-solid fa-terminal"></i> Terminal Mode
+      </button>
+    </div>
+  </div>
+
+  <!-- Interactive Developer Console (Hidden by default, overlays screen or folds down) -->
+  <div id="terminal-overlay" class="terminal-overlay">
+    <div class="terminal-container">
+      <div class="terminal-header">
+        <div class="terminal-buttons">
+          <span class="term-dot close"></span>
+          <span class="term-dot minimize"></span>
+          <span class="term-dot maximize"></span>
+        </div>
+        <div class="terminal-title">bash - kadali.mohan@portfolio:~</div>
+        <button class="terminal-close-btn" id="terminal-close-x"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="terminal-body" id="terminal-body">
+        <div class="terminal-output">
+          <p class="term-welcome">========================================================</p>
+          <p class="term-welcome">Welcome to Kadali Mohan's Interactive Terminal (v1.0.0)</p>
+          <p class="term-welcome">========================================================</p>
+          <p class="term-info">Type <span class="highlight">help</span> to view all available commands.</p>
+          <p class="term-info">Available actions: <span class="command-tag">about</span>, <span class="command-tag">skills</span>, <span class="command-tag">education</span>, <span class="command-tag">experience</span>, <span class="command-tag">contact</span>, <span class="command-tag">clear</span>, <span class="command-tag">exit</span>.</p>
+        </div>
+        <div class="terminal-input-line">
+          <span class="prompt">guest@kadali-mohan:~$</span>
+          <input type="text" id="terminal-input" autofocus autocomplete="off" spellcheck="false">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge glow-effect">🚀 Full Stack & AI Enthusiast</div>
+          <h1 class="hero-title">
+            Hi, I'm <br>
+            <span class="gradient-text hero-name">Kadali Mohan</span>
+          </h1>
+          <h2 class="hero-subtitle">
+            I build solutions in <span id="typewriter-text" class="cursor-typing"></span>
+          </h2>
+          <p class="hero-desc">
+            Computer Science and Engineering student passionate about Full Stack Web Development, Generative AI, Cloud Computing, DevOps, and Mobile App Development using Flutter.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#contact" class="btn primary-btn glow-effect">Get In Touch <i class="fa-solid fa-paper-plane"></i></a>
+            <a href="#skills" class="btn secondary-btn">Explore Skills <i class="fa-solid fa-arrow-down"></i></a>
+          </div>
+        </div>
+        <div class="hero-graphic">
+          <div class="graphic-wrapper">
+            <div class="avatar-ring ring-1"></div>
+            <div class="avatar-ring ring-2"></div>
+            <div class="avatar-ring ring-3"></div>
+            <div class="avatar-glow"></div>
+            <img src="assets/avatar.jpg" alt="Kadali Mohan - Developer & AI Specialist" class="avatar-img">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Strengths Section -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <h2 class="section-title text-center"><span class="gradient-text">About Me</span></h2>
+        <p class="section-subtitle text-center">Let me introduce myself and highlight my core professional strengths.</p>
+        
+        <div class="about-grid">
+          <!-- Glassmorphism Bio Card -->
+          <div class="about-card glass">
+            <div class="card-header">
+              <i class="fa-solid fa-user-check gradient-icon"></i>
+              <h3>Career Objective & Biography</h3>
+            </div>
+            <div class="card-body">
+              <p>
+                I am a highly motivated and enthusiastic B.Tech Computer Science and Engineering student at Swarnandhra College of Engineering and Technology (2023 – 2027). My primary goal is to master emerging technologies and apply them to build innovative, scalable, and high-performance software.
+              </p>
+              <p>
+                My curiosity drives me to explore multiple facets of modern computing: from responsive front-end user interfaces to scalable backends, DevOps pipelines, AI models, and Flutter applications.
+              </p>
+              <div class="quick-facts">
+                <div class="fact-item">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <span>Palakollu, Andhra Pradesh, India</span>
+                </div>
+                <div class="fact-item">
+                  <i class="fa-solid fa-language"></i>
+                  <span>Telugu (Native), English (Professional)</span>
+                </div>
+                <div class="fact-item">
+                  <i class="fa-solid fa-graduation-cap"></i>
+                  <span>B.Tech in CSE (JNTUK Affiliate)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Strengths Grid -->
+          <div class="strengths-wrapper">
+            <h3>Professional Strengths</h3>
+            <div class="strengths-grid">
+              <div class="strength-card glass">
+                <i class="fa-solid fa-bolt strength-icon text-cyan"></i>
+                <h4>Quick Learner</h4>
+                <p>Able to rapidly adapt and pick up new tools, frameworks, and programming paradigms.</p>
+              </div>
+              <div class="strength-card glass">
+                <i class="fa-solid fa-brain strength-icon text-purple"></i>
+                <h4>Problem Solving</h4>
+                <p>Enjoy cracking complex logic problems and optimization tasks with clean code.</p>
+              </div>
+              <div class="strength-card glass">
+                <i class="fa-solid fa-users strength-icon text-pink"></i>
+                <h4>Teamwork</h4>
+                <p>Collaborative communicator who thrives in multidisciplinary team environments.</p>
+              </div>
+              <div class="strength-card glass">
+                <i class="fa-solid fa-comments strength-icon text-cyan"></i>
+                <h4>Communication</h4>
+                <p>Strong verbal and written capability to explain technical concepts effectively.</p>
+              </div>
+              <div class="strength-card glass">
+                <i class="fa-solid fa-arrows-spin strength-icon text-purple"></i>
+                <h4>Adaptability</h4>
+                <p>Comfortable switching context and tackling uncertainty in dynamic development cycles.</p>
+              </div>
+              <div class="strength-card glass">
+                <i class="fa-solid fa-clock strength-icon text-pink"></i>
+                <h4>Time Management</h4>
+                <p>Organized planner, balancing academic courses, personal side-projects, and skills study.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section">
+      <div class="container">
+        <h2 class="section-title text-center"><span class="gradient-text">Technical Expertise</span></h2>
+        <p class="section-subtitle text-center">My tech stack ranges from application design to backend services, mobile apps, and machine learning models.</p>
+        
+        <!-- Skill Filters -->
+        <div class="skills-filter-container">
+          <button class="filter-btn active" data-filter="all">All Skills</button>
+          <button class="filter-btn" data-filter="development">Development</button>
+          <button class="filter-btn" data-filter="ai-data">AI, ML & Data</button>
+          <button class="filter-btn" data-filter="languages">Languages & Core</button>
+        </div>
+
+        <!-- Skills Grid -->
+        <div class="skills-grid" id="skills-grid-el">
+          
+          <!-- Python -->
+          <div class="skill-card glass" data-category="languages">
+            <div class="skill-header">
+              <i class="fa-brands fa-python skill-logo text-cyan"></i>
+              <span class="skill-level">Advanced</span>
+            </div>
+            <h4>Python</h4>
+            <p>Data science, scripting, automation, AI research models.</p>
+            <div class="skill-progress-bar">
+              <div class="progress-fill fill-cyan" style="width: 85%;"></div>
+            </div>
+          </div>
+
+          <!-- Java -->
+          <div class="skill-card glass" data-category="languages">
+            <div class="skill-header">
+              <i class="fa-brands fa-java skill-logo text-purple"></i>
+              <span class="skill-level">Intermediate</span>
+            </div>
+            <h4>Java</h4>
+            <p>Object-Oriented Programming, data structures, algorithms.</p>
+            <div class="skill-progress-bar">
+              <div class="progress-fill fill-purple" style="width: 75%;"></div>
+            </div>
+          </div>
+
+          <!-- Web Tech -->
+          <div class="skill-card glass" data-category="development">
+            <div class="skill-header">
+              <div class="web-icons">
+                <i class="fa-brands fa-html5 text-pink"></i>
+                <i class="fa-brands fa-css3-alt text-cyan"></i>
+                <i class="fa-brands fa-js text-purple"></i>
+              </div>
+              <span class="skill-level">Advanced</span>
+            </div>
+            <h4>Web Technologies</h4>
+            <p>HTML5, modern CSS3 (Flexbox/Grid), and ES6+ JavaScript.</p>
+            <div class="skill-progress-bar">
+              <div class="progress-fill fill-pink" style="width: 90%;"></div>
+            </div>
+          </div>
+
+          <!-- Full Stack -->
+          <div class="skill-card glass" data-category="development">
+            <div class="skill-header">
+              <i class="fa-solid fa-layer-group skill-logo text-cyan"></i>
+              <span class="skill-level">Intermediate</span>
+            </div>
+            <h4>Full Stack Development</h4>
+            <p>Building responsive frontends and robust, secure REST APIs.</p>
+            <div class="skill-progress-bar">
+              <div class="progress-fill fill-cyan" style="width: 80%;"></div>
+            </div>
+          </div>
+
+          <!-- Flutter -->
+          <div class="skill-card glass" data-category="development">
+            <div class="skill-header">
+              <i class="fa-solid fa-mobile-screen-button skill-logo text-purple"></i>
+              <span class="skill-level">Intermediate</span>
+            </div>
+            <h4>Flutter Development</h4>
+            <p>Cross-platform mobile application development with Dart.</p>
+            <div class="skill-progress-bar">
+              <div class="progress-fill fill-purple" style="width: 70%;"></div>
+            </div>
+          </div>
+
+          <!-- AI & ML -->
+          <div class="skill-card glass" data-category="ai-data">
+            <div class="skill-header">
+              <i class="fa-solid fa-brain skill-logo text-pink"></i>
+              <span class="skill-level">Intermediate</span>
+            </div>
+            <h4>Artificial Intelligence & ML</h4>
+            <p>Statistical learning, neural networks, computer vision.</p>
+            <div class="skill-progress-bar">
+              <div class="progress-fill fill-pink" style="width: 75%;"></div>
+            </div>
+          </div>
+
+          <!-- GenAI & Prompt Eng -->
+          <div class="skill-card glass" data-category="ai-data">
+            <div class="skill-header">
+              <i class="fa-solid fa-wand-magic-sparkles skill-logo text-cyan"></i>
+              <span class="skill-level">Advanced</span>
+            </div>
+            <h4>Generative AI & Prompt Eng.</h4>
+            <p>LLM orchestration, system prompt tuning, and AI integration.</p>
+            <div class="skill-progress-bar">
+              <div class="progress-fill fill-cyan" style="width: 85%;"></div>
+            </div>
+          </div>
+
+          <!-- Cloud & DevOps -->
+          <div class="skill-card glass" data-category="development">
+            <div class="skill-header">
+              <i class="fa-solid fa-cloud-sun skill-logo text-purple"></i>
+              <span class="skill-level">Basic</span>
+            </div>
+            <h4>Cloud Computing & DevOps</h4>
+            <p>Deployments, cloud hosting, CI/CD, and server management.</p>
+            <div class="skill-progress-bar">
+              <div class="progress-fill fill-purple" style="width: 60%;"></div>
+            </div>
+          </div>
+
+          <!-- Data Analytics -->
+          <div class="skill-card glass" data-category="ai-data">
+            <div class="skill-header">
+              <i class="fa-solid fa-chart-pie skill-logo text-pink"></i>
+              <span class="skill-level">Intermediate</span>
+            </div>
+            <h4>Data Analytics</h4>
+            <p>Data preprocessing, visualization, Pandas, and NumPy.</p>
+            <div class="skill-progress-bar">
+              <div class="progress-fill fill-pink" style="width: 75%;"></div>
+            </div>
+          </div>
+
+          <!-- UI/UX Design -->
+          <div class="skill-card glass" data-category="development">
+            <div class="skill-header">
+              <i class="fa-solid fa-bezier-curve skill-logo text-cyan"></i>
+              <span class="skill-level">Intermediate</span>
+            </div>
+            <h4>UI/UX Design</h4>
+            <p>Wireframing, user persona mapping, and high-fidelity prototyping.</p>
+            <div class="skill-progress-bar">
+              <div class="progress-fill fill-cyan" style="width: 75%;"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline: Education & Experience -->
+    <section id="education-experience" class="timeline-section">
+      <div class="container">
+        <h2 class="section-title text-center"><span class="gradient-text">Timeline & Experience</span></h2>
+        <p class="section-subtitle text-center">A roadmap of my academic path and industry internships.</p>
+        
+        <div class="timeline-grid">
+          <!-- Left side: Education -->
+          <div class="timeline-column">
+            <h3 class="timeline-col-title"><i class="fa-solid fa-graduation-cap"></i> Education</h3>
+            <div class="timeline">
+              
+              <!-- BTech -->
+              <div class="timeline-item glass">
+                <div class="timeline-dot glow-cyan"></div>
+                <span class="timeline-date">2023 – 2027</span>
+                <h4>Bachelor of Technology (CSE)</h4>
+                <p class="timeline-institution">Swarnandhra College of Engineering and Technology</p>
+                <p class="timeline-desc">Affiliated with JNTUK. Focused on core algorithms, object-oriented design, AI foundations, and full stack systems.</p>
+                <div class="timeline-score">
+                  <span class="badge score-badge">CGPA: 7.2 / 10</span>
+                </div>
+              </div>
+
+              <!-- Intermediate -->
+              <div class="timeline-item glass">
+                <div class="timeline-dot glow-purple"></div>
+                <span class="timeline-date">2021 – 2023</span>
+                <h4>Intermediate (MPC)</h4>
+                <p class="timeline-institution">Board of Intermediate Education</p>
+                <p class="timeline-desc">Core focus on Mathematics, Physics, and Chemistry, building solid analytical and logic skills.</p>
+                <div class="timeline-score">
+                  <span class="badge score-badge">Percentage: 90%</span>
+                </div>
+              </div>
+
+              <!-- SSC -->
+              <div class="timeline-item glass">
+                <div class="timeline-dot glow-pink"></div>
+                <span class="timeline-date">2020 – 2021</span>
+                <h4>Secondary School Certificate (SSC)</h4>
+                <p class="timeline-institution">Board of Secondary Education</p>
+                <p class="timeline-desc">General secondary education. High focus on problem-solving foundations.</p>
+                <div class="timeline-score">
+                  <span class="badge score-badge">CGPA: 10 / 10</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right side: Experience / Internship -->
+          <div class="timeline-column">
+            <h3 class="timeline-col-title"><i class="fa-solid fa-briefcase"></i> Internships</h3>
+            <div class="timeline">
+              
+              <!-- Data Valley Internship -->
+              <div class="timeline-item glass active-timeline-item">
+                <div class="timeline-dot glow-cyan animate-pulse"></div>
+                <span class="timeline-date">Recent Internship</span>
+                <h4>Generative AI & Prompt Engineering</h4>
+                <p class="timeline-institution text-gradient-glow">Data Valley</p>
+                <ul class="timeline-bullet-list">
+                  <li>Mastered the core fundamentals of Large Language Models (LLMs) and Prompt Engineering.</li>
+                  <li>Constructed and benchmarked complex instructions and custom prompts to enhance output accuracy.</li>
+                  <li>Explored practical commercial applications, building prototype interfaces driven by generative AI models.</li>
+                  <li>Evaluated prompt security measures, context window management, and token optimization tactics.</li>
+                </ul>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="certifications-section">
+      <div class="container">
+        <h2 class="section-title text-center"><span class="gradient-text">Certifications</span></h2>
+        <p class="section-subtitle text-center">Credentials that validate my continuous learning path.</p>
+        
+        <div class="certs-grid">
+          <!-- Cert 1 -->
+          <div class="cert-card glass">
+            <div class="cert-icon-container">
+              <i class="fa-solid fa-award text-cyan"></i>
+            </div>
+            <h4>Generative AI with Prompt Engineering</h4>
+            <p class="cert-issuer">Data Valley</p>
+            <p class="cert-desc">Comprehensive certification validating expertise in text-generation design, system prompts, and AI model orchestration.</p>
+            <div class="cert-status">
+              <span class="badge status-verified"><i class="fa-solid fa-circle-check"></i> Verified</span>
+            </div>
+          </div>
+
+          <!-- Cert 2 (Slot) -->
+          <div class="cert-card glass cert-placeholder">
+            <div class="cert-icon-container">
+              <i class="fa-solid fa-hourglass-half text-purple"></i>
+            </div>
+            <h4>Full Stack Web Development</h4>
+            <p class="cert-issuer">Platform Course</p>
+            <p class="cert-desc">Ongoing skill building in React, Node.js, and advanced database modeling.</p>
+            <div class="cert-status">
+              <span class="badge status-progress"><i class="fa-solid fa-arrows-spin"></i> In Progress</span>
+            </div>
+          </div>
+
+          <!-- Cert 3 (Slot) -->
+          <div class="cert-card glass cert-placeholder">
+            <div class="cert-icon-container">
+              <i class="fa-solid fa-certificate text-pink"></i>
+            </div>
+            <h4>NPTEL / Coursera Core Coursework</h4>
+            <p class="cert-issuer">Academic & External</p>
+            <p class="cert-desc">Exploring certifications in DevOps foundations, cloud infrastructure, and statistics.</p>
+            <div class="cert-status">
+              <span class="badge status-planned"><i class="fa-solid fa-calendar-days"></i> Planned</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <h2 class="section-title text-center"><span class="gradient-text">Get In Touch</span></h2>
+        <p class="section-subtitle text-center">Have a question or want to collaborate on a project? Send a message!</p>
+        
+        <div class="contact-grid">
+          <!-- Contact Info -->
+          <div class="contact-info-container">
+            <div class="contact-info-card glass">
+              <h3>Connect Information</h3>
+              <p>Feel free to reach out directly through any of the channels below.</p>
+              
+              <div class="contact-details">
+                <a href="tel:+916303358458" class="contact-item-link">
+                  <div class="contact-icon-box">
+                    <i class="fa-solid fa-phone"></i>
+                  </div>
+                  <div class="contact-text">
+                    <span class="label">Phone</span>
+                    <span class="value">+91 6303358458</span>
+                  </div>
+                </a>
+
+                <a href="mailto:kadali.mohan@gmail.com" class="contact-item-link">
+                  <div class="contact-icon-box">
+                    <i class="fa-solid fa-envelope"></i>
+                  </div>
+                  <div class="contact-text">
+                    <span class="label">Email</span>
+                    <span class="value">kadali.mohan@gmail.com</span>
+                  </div>
+                </a>
+
+                <a href="https://www.linkedin.com/in/mohan-kadali-a09666297" target="_blank" rel="noopener noreferrer" class="contact-item-link">
+                  <div class="contact-icon-box">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                  </div>
+                  <div class="contact-text">
+                    <span class="label">LinkedIn</span>
+                    <span class="value">mohan-kadali-a09666297</span>
+                  </div>
+                </a>
+
+                <div class="contact-item-link">
+                  <div class="contact-icon-box">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                  </div>
+                  <div class="contact-text">
+                    <span class="label">Location</span>
+                    <span class="value">Palakollu, Andhra Pradesh, India</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="contact-form-container glass">
+            <form id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="form-name">Name</label>
+                  <input type="text" id="form-name" placeholder="John Doe" required>
+                  <span class="error-msg" id="name-error">Please enter your name</span>
+                </div>
+                <div class="form-group">
+                  <label for="form-email">Email</label>
+                  <input type="email" id="form-email" placeholder="john@example.com" required>
+                  <span class="error-msg" id="email-error">Please enter a valid email address</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="form-subject">Subject</label>
+                <input type="text" id="form-subject" placeholder="Project Discussion" required>
+                <span class="error-msg" id="subject-error">Please specify a subject</span>
+              </div>
+              <div class="form-group">
+                <label for="form-message">Message</label>
+                <textarea id="form-message" rows="5" placeholder="Write your message here..." required></textarea>
+                <span class="error-msg" id="message-error">Please enter your message</span>
+              </div>
+              
+              <button type="submit" class="btn primary-btn submit-btn glow-effect">
+                <span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>
+              </button>
+              
+              <div class="form-status" id="form-status-el"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-left">
+        <a href="#home" class="logo"><span class="gradient-text">KM</span>.</a>
+        <p>B.Tech Computer Science student crafting interactive digital solutions.</p>
+      </div>
+      <div class="footer-right">
+        <div class="social-icons">
+          <a href="https://www.linkedin.com/in/mohan-kadali-a09666297" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="mailto:kadali.mohan@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+          <a href="tel:+916303358458"><i class="fa-solid fa-phone"></i></a>
+        </div>
+        <p class="copyright">&copy; 2026 Kadali Mohan. Built with passion & HTML/CSS/JS.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Portfolio Logic Script -->
+  <script src="script.js"></script>
+</body>
+</html>
